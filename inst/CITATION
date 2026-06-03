@@ -1,0 +1,19 @@
+citHeader("Please cite island in publications as follows:")
+
+bibentry(
+"Article",
+title = "Colonization and Extinction Rates estimated from Temporal Dynamics of Ecological Communities: The island R Package",
+author       = "Vicente J. Ontiveros, Jose A. Capitan, Rohan Arthur,
+                Emilio O. Casamayor, David Alonso",
+  journal      = "Methods in Ecology and Evolution",
+  year         = 2019,
+  volume       = 10,
+  number       = 7,
+  pages        = "1108--1117",
+  url          = "https://doi.org/10.1111/2041-210X.13176",
+
+textVersion =
+paste("Vicente J. Ontiveros, Jose A. Capitan, Rohan Arthur, Emilio O. Casamayor, David Alonso (2019).",
+        "Colonization and Extinction Rates estimated from Temporal Dynamics of Ecological Communities: The island R Package.",
+        "Methods in Ecology and Evolution, https://doi.org/10.1111/2041-210X.13176")
+)

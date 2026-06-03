@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Vicente J. Ontiveros &amp; David Alonso" />
+
+<meta name="date" content="2026-06-03" />
+
+<title>Estimating imperfect detectability</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Estimating imperfect detectability</h1>
+<h4 class="author">Vicente J. Ontiveros &amp; David Alonso</h4>
+<h4 class="date">2026-06-03</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#imperfect-detectability." id="toc-imperfect-detectability.">Imperfect detectability.</a></li>
+<li><a href="#data-entry" id="toc-data-entry">Data entry</a></li>
+<li><a href="#estimating-colonization-and-extinction-rates-with-imperfect-detectability" id="toc-estimating-colonization-and-extinction-rates-with-imperfect-detectability">Estimating
+colonization and extinction rates with imperfect detectability</a></li>
+<li><a href="#model-selection-grouping" id="toc-model-selection-grouping">Model selection grouping</a></li>
+</ul>
+</div>
+
+<div id="imperfect-detectability." class="section level2">
+<h2>Imperfect detectability.</h2>
+<p>Most real-world ecological studies are characterized by imperfect
+detectability, i. e. the inability to detect a species or taxon despite
+its presence in a location. Imperfect detectability is a potential
+source of bias that must be avoided or at least estimated, particularly
+since it influences estimates of colonization and extinction.
+Unfortunately, it is not always possible to avoid or estimate the
+effects of imperfect detectability. We should be cautious in
+interpreting estimates derived from the methods that assume perfect
+detectability. However, when we have a replicated sampling design we can
+account for detectability while estimating colonization and extinction
+rates (MacKenzie <em>et al.</em> 2003).</p>
+<div class="float">
+<img role="img" aria-label="True colonization rates versus estimated colonization rates after applying the corresponding detectability filter to 30 pairs of rates chosen at random for 100 species and 6 times, assuming imperfect detectability." src="data:image/png;base64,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" alt="True colonization rates versus estimated colonization rates after applying the corresponding detectability filter to 30 pairs of rates chosen at random for 100 species and 6 times, assuming imperfect detectability." />
+<div class="figcaption">True colonization rates versus estimated
+colonization rates after applying the corresponding detectability filter
+to 30 pairs of rates chosen at random for 100 species and 6 times,
+assuming imperfect detectability.</div>
+</div>
+<p>MacKenzie (2003) presents a likelihood function to estimate site
+occupancy, colonization, and local extinction when a species is detected
+imperfectly. The method relies on replicate observations per sampling
+time. The implementation of this likelihood is not trivial because there
+might be several underlying colonization-extinction trajectories that
+are compatible with the same observed detection history. For example, a
+detection history such as <span class="math inline">\(\lbrace 101 \ 100
+\rbrace\)</span> means that in the first sampling time we have three
+replicates, <span class="math inline">\(101\)</span>, where we detected
+our hypothetical species twice, and a second sampling time, where we
+observed <span class="math inline">\(100\)</span>, this is, we detected
+the species only once. Since we detected it at least once at both time 0
+and time 1, there is only one underlying colonization-extinction
+trajectory compatible with it, which, we take the convention of
+collapsing it into <span class="math inline">\(( 1 \ 1 )\)</span>.
+However, imagine we fail to detect the species at time 1, being then our
+detection history <span class="math inline">\(\lbrace 101 \ 000
+\rbrace\)</span>. In this case, there are two underlying trajectories
+that are both compatible with this observation, since the species could
+have or could have not gone extinct at time 1. These are <span class="math inline">\(( 1 \ 1 )\)</span> and <span class="math inline">\(( 1 \ 0 )\)</span>. Therefore, the probability of
+the observed detection history <span class="math inline">\(\lbrace 101 \
+000 \rbrace\)</span> should sum over the two ways in which that
+detection history could have been observed, either through the
+trajectory <span class="math inline">\((1 \ 1 )\)</span> or <span class="math inline">\((1 \ 0)\)</span>. For simplicity, let us analyse
+first what is the probability for the observed detection history <span class="math inline">\(\lbrace 101 \ 100 \rbrace\)</span>. The first
+sampling time always considers the probability of the species being
+present at the site, <span class="math inline">\(P_0\)</span>, as the
+fourth model parameter, and given that, the probability of making two
+out of three possible detections, <span class="math inline">\(d^2·(1-d)\)</span>. The probability of being also
+present at the time 1 given that the species was present at time 0 is
+given by <span class="math inline">\(T_{11}\)</span>, and given that,
+the probability of making only one out three possible detections is
+<span class="math inline">\(d · (1-d)^2\)</span>, where <span class="math inline">\(d\)</span> is the detectability <em>per</em>
+replicate or probability of detecting a species when is present per
+observation. Taking all together, this leads us to the following
+probability for the full detection history: <span class="math display">\[Pr(\lbrace 101 \ 100 \rbrace) = P_0 ·
+d^2·(1-d)·T_{11} · d · (1-d)^2\]</span> Now, let us examine the
+detection history <span class="math inline">\(\lbrace 101 \ 000
+\rbrace\)</span>. As mentioned, we have two possibilities for the second
+sampling time: the species could be present and have not been detected
+or could have been truly absent. Notice then that the probability of the
+full detection history should sum over the two underlying
+colonization-extinction histories, <span class="math inline">\(\lbrace 1
+\ 1 \rbrace\)</span> and <span class="math inline">\(\lbrace 1 \ 0
+\rbrace\)</span>. It would be: <span class="math display">\[Pr(\lbrace
+101 \ 000 \rbrace) = P_0 · d^2·(1-d) · T_{11} · (1-d)^3 + P_0 ·
+d^2·(1-d) · T_{10} \]</span> where <span class="math inline">\(T_{10}\)</span> is the probability of
+colonization.</p>
+<p>As a final example, consider the detection history <span class="math inline">\(\lbrace 001 \ 000 \ 101 \ 000 \ 111
+\rbrace\)</span>. This detection history can be produced by four
+underlying colonization-extinction trajectories. These are: <span class="math inline">\((1 \ 1 \ 1\ 1\ 1)\)</span>, <span class="math inline">\((1 \ 0 \ 1\ 1\ 1)\)</span>, <span class="math inline">\((1 \ 1 \ 1\ 0\ 1)\)</span>, <span class="math inline">\((1 \ 0 \ 1\ 0\ 1)\)</span>. The probability of
+this detection history should sum over these four possible underlying
+colonization-extinction trajectories because all are compatible with it.
+Below we detailed the four conditional probabilities:</p>
+<p><span class="math display">\[Pr( \lbrace 001 \ 000 \ 101 \ 000 \ 111
+\rbrace | ( 1 \ 1 \ 1\ 1\ 1 ) ) = P_0·d·(1-d)^2 · T_{11}·(1-d)^3 ·
+T_{11}·d^2·(1-d) · T_{11}·(1-d)^3 · T_{11}·d^3 \]</span></p>
+<p><span class="math display">\[Pr( \lbrace 001 \ 000 \ 101 \ 000 \ 111
+\rbrace | ( 1 \ 0 \ 1\ 1\ 1 ) ) = P_0·d·(1-d)^2 · T_{01} ·
+T_{10}·d^2·(1-d) · T_{11}·(1-d)^3 · T_{11}·d^3 \]</span></p>
+<p><span class="math display">\[Pr( \lbrace 001 \ 000 \ 101 \ 000 \ 111
+\rbrace | ( 1 \ 1 \ 1\ 0\ 1 ) ) = P_0·d·(1-d)^2 · T_{11}·(1-d)^3 ·
+T_{11}·d^2·(1-d) · T_{01} · T_{10}·d^3 \]</span></p>
+<p><span class="math display">\[Pr( \lbrace 001 \ 000 \ 101 \ 000 \ 111
+\rbrace | ( 1 \ 0 \ 1\ 0\ 1 ) ) = P_0·d·(1-d)^2 · T_{01} ·
+T_{10}·d^2·(1-d) · T_{01} · T_{10}·d^3 \]</span></p>
+<p>The algorithm implemented in island would sum over these four
+conditional probabilities to calculate the total probability for the
+initial detection history,<span class="math inline">\(Pr( \lbrace 001 \
+000 \ 101 \ 000 \ 111 \rbrace )\)</span>. Please note that, for
+real-life examples, when a species goes fully undetected for many
+sampling times, the full total sum becomes unfeasible because the number
+of compatible trajectories undergoes rapidly a combinatorial explosion.
+This may happen in practice if detectability per replicate is very low.
+In this case, only approximated likelihoods can be given. Alternatively,
+one could get around this problem by redesigning the full survey and
+taking more replicates per sampling time. As we have discussed in the
+main vignette of the package, transition probabilities <span class="math inline">\(T_{00}, \ T_{10}, \ T_{01}, \ T_{11}\)</span> are
+functions of the rates <span class="math inline">\(c\)</span> and <span class="math inline">\(e\)</span> for a given time interval <span class="math inline">\(dt\)</span> between observations. Therefore, we
+have all the elements required to estimate the likelihood of any
+detection history, even if time intervals between observations vary,
+which allows to find maximum likelihood estimates for the four model
+parameters, colonization and extinction rates, <span class="math inline">\(c\)</span> and <span class="math inline">\(e\)</span>, along with the detectability, <span class="math inline">\(d\)</span>, and the probability of initial
+presence, <span class="math inline">\(P_0\)</span>.</p>
+</div>
+<div id="data-entry" class="section level2">
+<h2>Data entry</h2>
+<p>In order to estimate detectability, we need to provide
+presence-absence data with replicated samples for the same sampling
+time, as in the example below extracted from data set
+<code>lakshadweepPLUS</code>, where column X2000 and X2000.1 correspond
+to two replicate transects sampled in the same year. In addition, the
+data can have groups that can be treated as levels of a factor, as in
+column “Guild”.</p>
+<table>
+<colgroup>
+<col width="26%" />
+<col width="7%" />
+<col width="16%" />
+<col width="6%" />
+<col width="8%" />
+<col width="6%" />
+<col width="8%" />
+<col width="8%" />
+<col width="8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Species</th>
+<th align="left">Atoll</th>
+<th align="left">Guild</th>
+<th align="right">X2000</th>
+<th align="right">X2000.1</th>
+<th align="right">X2001</th>
+<th align="right">X2001.1</th>
+<th align="right">X2001.2</th>
+<th align="right">X2001.3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Acanthurus_auranticavus</td>
+<td align="left">AGATHI</td>
+<td align="left">Algal_Feeder</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">0.1</td>
+</tr>
+<tr class="even">
+<td align="left">Acanthurus_leucosternon</td>
+<td align="left">AGATHI</td>
+<td align="left">Algal_Feeder</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0.1</td>
+</tr>
+<tr class="odd">
+<td align="left">Acanthurus_lineatus</td>
+<td align="left">AGATHI</td>
+<td align="left">Algal_Feeder</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0.1</td>
+</tr>
+<tr class="even">
+<td align="left">Acanthurus_nigrofuscus</td>
+<td align="left">AGATHI</td>
+<td align="left">Algal_Feeder</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0.1</td>
+</tr>
+<tr class="odd">
+<td align="left">Acanthurus_thompsoni</td>
+<td align="left">AGATHI</td>
+<td align="left">Zooplanktivore</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0.1</td>
+</tr>
+<tr class="even">
+<td align="left">Acanthurus_triostegus</td>
+<td align="left">AGATHI</td>
+<td align="left">Algal_Feeder</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="estimating-colonization-and-extinction-rates-with-imperfect-detectability" class="section level2">
+<h2>Estimating colonization and extinction rates with imperfect
+detectability</h2>
+<p>Functions <code>sss_cedp</code>, <code>mss_cedp</code> allow the
+estimation of colonization and extinction rates with imperfect
+detectability with simple and multiple sampling schemes, respectively.
+The function <code>sss_cedp</code> allows estimation for a single
+sampling scheme with repeated measures that has to be specified with
+arguments <code>Time</code>, that contains the unique sampling times,
+and argument <code>Transects</code> that specifies the number of of
+transects per sampling time. By contrast, <code>mss_cedp</code> allows
+the estimation of rates with perfect or imperfect detectability for
+multiple sampling schemes, via the use of flags for missing values
+specified by argument <code>MV_FLAG</code>, for the whole data set or
+groups of factors. A full sampling scheme should be specified with
+argument <code>Time</code>, which is internally used to calculate the
+particular sampling schemes associated to each separate row with the
+help of the missing value flags on the columns that have not been
+sampled. In the next example, we use data sets <code>lakshadweep</code>
+and <code>lakshadweepPLUS</code> to demonstrate the use of the previous
+functions. These data sets are extensions of data set
+<code>alonso15</code>, and include raw data (information of up to 4
+transects per atoll at each sampling time, and additional samples for
+2012 and 2013). Transects are considered as replicates.
+<code>lakshadweepPLUS</code> differs in marking missing data with a
+flag, combining the data for the three atolls in a single
+<code>data.frame</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="do">### Using sss_cedp</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>Data1 <span class="ot">&lt;-</span> lakshadweep[[<span class="dv">1</span>]]</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>Name_of_Factors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Species&quot;</span>,<span class="st">&quot;Atoll&quot;</span>,<span class="st">&quot;Guild&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>Factors <span class="ot">&lt;-</span> <span class="fu">Filter</span>(is.factor, Data1)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>No_of_Factors <span class="ot">&lt;-</span> <span class="fu">length</span>(Factors[<span class="dv">1</span>,])</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>n <span class="ot">&lt;-</span> No_of_Factors <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>D1 <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(Data1[<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(Data1),n<span class="sc">:</span><span class="fu">ncol</span>(Data1)])</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>Time <span class="ot">&lt;-</span> <span class="fu">as.double</span>(D1[<span class="dv">1</span>,])</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>P1 <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(D1[<span class="dv">2</span><span class="sc">:</span><span class="fu">nrow</span>(D1),<span class="dv">1</span><span class="sc">:</span><span class="fu">ncol</span>(D1)])</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>Time_Vector <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">names</span>(<span class="fu">table</span>(Time)))</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>Transects   <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>((<span class="fu">table</span>(Time)))</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>R1 <span class="ot">&lt;-</span> <span class="fu">sss_cedp</span>(P1, Time_Vector, Transects,</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>                       <span class="at">Colonization=</span><span class="fl">0.5</span>, <span class="at">Extinction=</span><span class="fl">0.5</span>, <span class="at">Detectability=</span><span class="fl">0.5</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>                       <span class="at">Phi_Time_0=</span><span class="fl">0.5</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a>                       <span class="at">Tol=</span><span class="fl">1.0e-8</span>, <span class="at">Verbose =</span> F)</span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">unlist</span>(R1))</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="right">x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">C</td>
+<td align="right">0.3212542</td>
+</tr>
+<tr class="even">
+<td align="left">E</td>
+<td align="right">0.2007582</td>
+</tr>
+<tr class="odd">
+<td align="left">D</td>
+<td align="right">0.4980380</td>
+</tr>
+<tr class="even">
+<td align="left">P</td>
+<td align="right">0.5082734</td>
+</tr>
+<tr class="odd">
+<td align="left">NLL</td>
+<td align="right">2200.7687093</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="do">### Using mss_cedp</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>Data <span class="ot">&lt;-</span> lakshadweepPLUS[[<span class="dv">1</span>]]</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>Guild_Tag <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;Alg&quot;</span>,<span class="st">&quot;Cor&quot;</span>,<span class="st">&quot;Mac&quot;</span>,<span class="st">&quot;Mic&quot;</span>,<span class="st">&quot;Omn&quot;</span>,<span class="st">&quot;Pis&quot;</span>,<span class="st">&quot;Zoo&quot;</span>) <span class="co"># In alphabetical order.</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>Time <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(<span class="fu">c</span>(<span class="dv">2000</span>, <span class="dv">2000</span>, <span class="dv">2001</span>, <span class="dv">2001</span>, <span class="dv">2001</span>, <span class="dv">2001</span>, <span class="dv">2002</span>, <span class="dv">2002</span>, <span class="dv">2002</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a> <span class="dv">2002</span>, <span class="dv">2003</span>, <span class="dv">2003</span>, <span class="dv">2003</span>, <span class="dv">2003</span>, <span class="dv">2010</span>, <span class="dv">2010</span>, <span class="dv">2011</span>, <span class="dv">2011</span>, <span class="dv">2011</span>, <span class="dv">2011</span>, <span class="dv">2012</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a> <span class="dv">2012</span>, <span class="dv">2012</span>, <span class="dv">2012</span>, <span class="dv">2013</span>, <span class="dv">2013</span>, <span class="dv">2013</span>, <span class="dv">2013</span>))</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>R2 <span class="ot">&lt;-</span> <span class="fu">mss_cedp</span>(Data, Time, <span class="at">Factor=</span><span class="dv">3</span>, <span class="at">Tags=</span>Guild_Tag, <span class="at">PerfectDetectability=</span><span class="cn">FALSE</span>, <span class="at">z=</span><span class="dv">4</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt;  Group 0 (Alg):  NLL (Col = 0.544756, Ext = 0.167592, Dtc = 0.598818, P_0 = 0.662212) = 1399.03</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;  Group 1 (Cor):  NLL (Col = 0.366281, Ext = 0.216484, Dtc = 0.49887, P_0 = 0.529949) = 817.113</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;  Group 2 (Mac):  NLL (Col = 0.314384, Ext = 0.244689, Dtc = 0.4636, P_0 = 0.596814) = 1591.12</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt;  Group 3 (Mic):  NLL (Col = 0.332609, Ext = 0.202035, Dtc = 0.501711, P_0 = 0.588815) = 849.614</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;  Group 4 (Omn):  NLL (Col = 0.184111, Ext = 0.167086, Dtc = 0.525903, P_0 = 0.426777) = 323.018</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt;  Group 5 (Pis):  NLL (Col = 0.364651, Ext = 0.31265, Dtc = 0.371796, P_0 = 0.450578) = 712.661</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt;  Group 6 (Zoo):  NLL (Col = 0.404582, Ext = 0.184582, Dtc = 0.558295, P_0 = 0.64373) = 619.948</span></span></code></pre></div>
+</div>
+<div id="model-selection-grouping" class="section level2">
+<h2>Model selection grouping</h2>
+<p>Model selection aims to select the best model for a given phenomenon
+with a reasonable number of parameters describing it and avoiding
+over-fitting. Our procedure is intended to distinguish, for example,
+guilds or islands with different colonization and extinction dynamics.
+The function <code>upgma_model_selection</code> incorporates an UPGMA
+algorithm based model selection procedure intended to find an optimal
+partition that minimizes AIC values. The algorithm needs a vector of
+tags in order to estimate the partition. This function allows the
+estimation of colonization and extinction rates with or without
+imperfect detectability.<br />
+The following example (using <code>lakshadweepPLUS</code>) shows the
+best model describing the dynamics of coral reef fishes in the
+Lakshadweep Archipelago, based on their guilds.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a> Data <span class="ot">&lt;-</span> lakshadweepPLUS[[<span class="dv">1</span>]]</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a> Guild_Tag <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;Alg&quot;</span>, <span class="st">&quot;Cor&quot;</span>, <span class="st">&quot;Mac&quot;</span>, <span class="st">&quot;Mic&quot;</span>, <span class="st">&quot;Omn&quot;</span>, <span class="st">&quot;Pis&quot;</span>, <span class="st">&quot;Zoo&quot;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a> Time <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(<span class="fu">c</span>(<span class="dv">2000</span>, <span class="dv">2000</span>, <span class="dv">2001</span>, <span class="dv">2001</span>, <span class="dv">2001</span>, <span class="dv">2001</span>, <span class="dv">2002</span>, <span class="dv">2002</span>, <span class="dv">2002</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a> <span class="dv">2002</span>, <span class="dv">2003</span>, <span class="dv">2003</span>, <span class="dv">2003</span>, <span class="dv">2003</span>, <span class="dv">2010</span>, <span class="dv">2010</span>, <span class="dv">2011</span>, <span class="dv">2011</span>, <span class="dv">2011</span>, <span class="dv">2011</span>, <span class="dv">2012</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a> <span class="dv">2012</span>, <span class="dv">2012</span>, <span class="dv">2012</span>, <span class="dv">2013</span>, <span class="dv">2013</span>, <span class="dv">2013</span>, <span class="dv">2013</span>))</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a> R3 <span class="ot">&lt;-</span> <span class="fu">upgma_model_selection</span>(Data, Time, <span class="at">Factor =</span> <span class="dv">3</span>, <span class="at">Tags =</span> Guild_Tag,</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a> <span class="at">PerfectDetectability =</span> <span class="cn">FALSE</span>, <span class="at">z =</span> <span class="dv">4</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; Number of Columns: 28</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;  Group 0 (Alg):  NLL (Col = 0.544756, Ext = 0.167592, Dtc = 0.598818, P_0 = 0.662212) = 1399.03</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;  Group 1 (Cor):  NLL (Col = 0.366281, Ext = 0.216484, Dtc = 0.49887, P_0 = 0.529949) = 817.113</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;  Group 2 (Mac):  NLL (Col = 0.314384, Ext = 0.244689, Dtc = 0.4636, P_0 = 0.596814) = 1591.12</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;  Group 3 (Mic):  NLL (Col = 0.332609, Ext = 0.202035, Dtc = 0.501711, P_0 = 0.588815) = 849.614</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;  Group 4 (Omn):  NLL (Col = 0.184111, Ext = 0.167086, Dtc = 0.525903, P_0 = 0.426777) = 323.018</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;  Group 5 (Pis):  NLL (Col = 0.364651, Ext = 0.31265, Dtc = 0.371796, P_0 = 0.450578) = 712.661</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;  Group 6 (Zoo):  NLL (Col = 0.404582, Ext = 0.184582, Dtc = 0.558295, P_0 = 0.64373) = 619.948</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt;  Partition 0-th: Number of estimated parameters: 2</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; { Alg Cor Mac Mic Omn Pis Zoo } </span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt;  NLL = 6395.98    AIC = 12800    AIC (corrected) = 12800  AIC_d = 127.573     AIC_w = 1.80675e-28</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt;  Partition 1-th: Number of estimated parameters: 4</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt; { Omn Pis Zoo Cor Mic Mac } { Alg } </span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt;  NLL = 6348.51    AIC = 12713    AIC (corrected) = 12713  AIC_d = 40.641  AIC_w = 1.36121e-09</span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt;  Partition 2-th: Number of estimated parameters: 6</span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt; { Pis Zoo Cor Mic Mac } { Omn } { Alg } </span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt;  NLL = 6345.48    AIC = 12715    AIC (corrected) = 12715  AIC_d = 42.6136     AIC_w = 5.07662e-10</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt;  Partition 3-th: Number of estimated parameters: 8</span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt; { Zoo Cor Mic Mac } { Pis } { Omn } { Alg } </span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="co">#&gt;  NLL = 6324.1     AIC = 12680.2  AIC (corrected) = 12680.3    AIC_d = 7.87612     AIC_w = 0.0177308</span></span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt;  Partition 4-th: Number of estimated parameters: 10</span></span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt; { Cor Mic Mac } { Zoo } { Pis } { Omn } { Alg } </span></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co">#&gt;  NLL = 6316.15    AIC = 12672.3  AIC (corrected) = 12672.4    AIC_d = 0   AIC_w = 0.909928</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt;  Partition 5-th: Number of estimated parameters: 12</span></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a><span class="co">#&gt; { Mic Mac } { Cor } { Zoo } { Pis } { Omn } { Alg } </span></span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co">#&gt;  NLL = 6314.83    AIC = 12677.7  AIC (corrected) = 12677.8    AIC_d = 5.39963     AIC_w = 0.0611635</span></span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a><span class="co">#&gt;  Partition 6-th: Number of estimated parameters: 14</span></span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a><span class="co">#&gt; { Mac } { Mic } { Cor } { Zoo } { Pis } { Omn } { Alg } </span></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a><span class="co">#&gt;  NLL = 6312.5     AIC = 12681    AIC (corrected) = 12681.2    AIC_d = 8.79881     AIC_w = 0.0111781</span></span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a><span class="co">#&gt; \begin{table}</span></span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a><span class="co">#&gt;    \centering</span></span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a><span class="co">#&gt;    \begin{tabular}{lccccc}</span></span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a><span class="co">#&gt; Model&amp; NLL&amp; AIC&amp; AIC corrected&amp; AIC difference&amp; AIC weights\\</span></span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a><span class="co">#&gt; \hline</span></span>
+<span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a><span class="co">#&gt; 2-parameter model&amp; 6395.98&amp; 12800&amp; 12800&amp; 127.573&amp; 1.80675e-28\\</span></span>
+<span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a><span class="co">#&gt; 4-parameter model&amp; 6348.51&amp; 12713&amp; 12713&amp; 40.641&amp; 1.36121e-09\\</span></span>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a><span class="co">#&gt; 6-parameter model&amp; 6345.48&amp; 12715&amp; 12715&amp; 42.6136&amp; 5.07662e-10\\</span></span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a><span class="co">#&gt; 8-parameter model&amp; 6324.1&amp; 12680.2&amp; 12680.3&amp; 7.87612&amp; 0.0177308\\</span></span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a><span class="co">#&gt; 10-parameter model&amp; 6316.15&amp; 12672.3&amp; 12672.4&amp; 0&amp; 0.909928\\</span></span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a><span class="co">#&gt; 12-parameter model&amp; 6314.83&amp; 12677.7&amp; 12677.8&amp; 5.39963&amp; 0.0611635\\</span></span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a><span class="co">#&gt; 14-parameter model&amp; 6312.5&amp; 12681&amp; 12681.2&amp; 8.79881&amp; 0.0111781\\</span></span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a><span class="co">#&gt;    \end{tabular}</span></span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a><span class="co">#&gt;    \caption{Caption goes here}</span></span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a><span class="co">#&gt;    \label{tab:myfirsttable}</span></span>
+<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a><span class="co">#&gt; \end{table}</span></span>
+<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a><span class="co">#&gt; \begin{table}</span></span>
+<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a><span class="co">#&gt;    \centering</span></span>
+<span id="cb3-55"><a href="#cb3-55" tabindex="-1"></a><span class="co">#&gt;    \begin{tabular}{lcc}</span></span>
+<span id="cb3-56"><a href="#cb3-56" tabindex="-1"></a><span class="co">#&gt; Species Group&amp; Extinction Rate&amp; Colonization Rate\\</span></span>
+<span id="cb3-57"><a href="#cb3-57" tabindex="-1"></a><span class="co">#&gt; \hline</span></span>
+<span id="cb3-58"><a href="#cb3-58" tabindex="-1"></a><span class="co">#&gt; { Cor Mic Mac  }&amp; 0.22788&amp; 0.334553\\</span></span>
+<span id="cb3-59"><a href="#cb3-59" tabindex="-1"></a><span class="co">#&gt; { Zoo  }&amp; 0.184582&amp; 0.404582\\</span></span>
+<span id="cb3-60"><a href="#cb3-60" tabindex="-1"></a><span class="co">#&gt; { Pis  }&amp; 0.31265&amp; 0.364651\\</span></span>
+<span id="cb3-61"><a href="#cb3-61" tabindex="-1"></a><span class="co">#&gt; { Omn  }&amp; 0.167086&amp; 0.184111\\</span></span>
+<span id="cb3-62"><a href="#cb3-62" tabindex="-1"></a><span class="co">#&gt; { Alg  }&amp; 0.167592&amp; 0.544756\\</span></span>
+<span id="cb3-63"><a href="#cb3-63" tabindex="-1"></a><span class="co">#&gt;    \end{tabular}</span></span>
+<span id="cb3-64"><a href="#cb3-64" tabindex="-1"></a><span class="co">#&gt;    \caption{Caption goes here}</span></span>
+<span id="cb3-65"><a href="#cb3-65" tabindex="-1"></a><span class="co">#&gt;    \label{tab:myfirsttable}</span></span>
+<span id="cb3-66"><a href="#cb3-66" tabindex="-1"></a><span class="co">#&gt; \end{table}</span></span></code></pre></div>
+<div class="float">
+<img role="img" aria-label="Dendrogram of the upgma clustering of alternative models of colonization and extinction with imperfect detectability for Kadmath atoll. In red, the best model found, that groups together corallivores, macro and micro- invertivores." src="data:image/png;base64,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" alt="Dendrogram of the upgma clustering of alternative models of colonization and extinction with imperfect detectability for Kadmath atoll. In red, the best model found, that groups together corallivores, macro and micro- invertivores." />
+<div class="figcaption">Dendrogram of the upgma clustering of
+alternative models of colonization and extinction with imperfect
+detectability for Kadmath atoll. In red, the best model found, that
+groups together corallivores, macro and micro- invertivores.</div>
+</div>
+<p>The function <code>upgma_model_selection</code> also generates two
+output files in latex format (.tex) with: a) the parameters of the best
+model found under the model selection procedure and b) the summary of
+the procedure. Rmarkdown equivalent tables are included below.</p>
+<table>
+<caption><strong>Table 3:</strong> Best model found.</caption>
+<thead>
+<tr class="header">
+<th align="left">Species Group</th>
+<th align="center">Extinction Rate</th>
+<th align="center">Colonization Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Cor Mic Mac</td>
+<td align="center">0.22788</td>
+<td align="center">0.334553</td>
+</tr>
+<tr class="even">
+<td align="left">Zoo</td>
+<td align="center">0.184582</td>
+<td align="center">0.404582</td>
+</tr>
+<tr class="odd">
+<td align="left">Pis</td>
+<td align="center">0.31265</td>
+<td align="center">0.364651</td>
+</tr>
+<tr class="even">
+<td align="left">Omn</td>
+<td align="center">0.167086</td>
+<td align="center">0.184111</td>
+</tr>
+<tr class="odd">
+<td align="left">Alg</td>
+<td align="center">0.167592</td>
+<td align="center">0.544756</td>
+</tr>
+</tbody>
+</table>
+<p>In table 3 (a), we find that corallivores, microinvertivores and
+macroinvertivores group together while the other guilds have their own
+estimates.</p>
+<table>
+<caption><strong>Table 4:</strong> Summary of the UPGMA model selection
+procedure.</caption>
+<colgroup>
+<col width="13%" />
+<col width="17%" />
+<col width="17%" />
+<col width="17%" />
+<col width="17%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="center">NLL</th>
+<th align="center">AIC</th>
+<th align="center">AIC corrected</th>
+<th align="center">AIC difference</th>
+<th align="center">AIC weights</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">2-parameter model</td>
+<td align="center">6395.98</td>
+<td align="center">12800</td>
+<td align="center">12800</td>
+<td align="center">127.573</td>
+<td align="center">1.80675e-28</td>
+</tr>
+<tr class="even">
+<td align="left">4-parameter model</td>
+<td align="center">6348.51</td>
+<td align="center">12713</td>
+<td align="center">12713</td>
+<td align="center">40.641</td>
+<td align="center">1.36121e-09</td>
+</tr>
+<tr class="odd">
+<td align="left">6-parameter model</td>
+<td align="center">6345.48</td>
+<td align="center">12715</td>
+<td align="center">12715</td>
+<td align="center">42.6136</td>
+<td align="center">5.07662e-10</td>
+</tr>
+<tr class="even">
+<td align="left">8-parameter model</td>
+<td align="center">6324.1</td>
+<td align="center">12680.2</td>
+<td align="center">12680.3</td>
+<td align="center">7.87612</td>
+<td align="center">0.0177308</td>
+</tr>
+<tr class="odd">
+<td align="left">10-parameter model</td>
+<td align="center">6316.15</td>
+<td align="center">12672.3</td>
+<td align="center">12672.4</td>
+<td align="center">0</td>
+<td align="center">0.909928</td>
+</tr>
+<tr class="even">
+<td align="left">12-parameter model</td>
+<td align="center">6314.83</td>
+<td align="center">12677.7</td>
+<td align="center">12677.8</td>
+<td align="center">5.39963</td>
+<td align="center">0.0611635</td>
+</tr>
+<tr class="odd">
+<td align="left">14-parameter model</td>
+<td align="center">6312.5</td>
+<td align="center">12681</td>
+<td align="center">12681.2</td>
+<td align="center">8.79881</td>
+<td align="center">0.0111781</td>
+</tr>
+</tbody>
+</table>
+<p>Table 4 (b) shows the Negative Log-Likelihood, Akaike Information
+Criterion and associated measures for the models considered in the
+UPGMA-based model selection procedure.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

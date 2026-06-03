@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Vicente J. Ontiveros &amp; David Alonso" />
+
+<meta name="date" content="2026-06-03" />
+
+<title>Colonization and extinction rates for IBD models</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Colonization and extinction rates for IBD
+models</h1>
+<h4 class="author">Vicente J. Ontiveros &amp; David Alonso</h4>
+<h4 class="date">2026-06-03</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#inmigration-birth-and-death-stochastic-models." id="toc-inmigration-birth-and-death-stochastic-models.">Inmigration,
+Birth and Death stochastic models.</a></li>
+<li><a href="#simulation-of-stochastic-population-dynamics" id="toc-simulation-of-stochastic-population-dynamics">Simulation of
+stochastic population dynamics</a></li>
+<li><a href="#colonization-and-extinction-rates-derived-from-the-individual-based-stochastic-dynamics-of-the-population" id="toc-colonization-and-extinction-rates-derived-from-the-individual-based-stochastic-dynamics-of-the-population">Colonization
+and extinction rates derived from the individual-based, stochastic
+dynamics of the population</a></li>
+<li><a href="#adding-detectability" id="toc-adding-detectability">Adding
+detectability</a></li>
+</ul>
+</div>
+
+<div id="inmigration-birth-and-death-stochastic-models." class="section level2">
+<h2>Inmigration, Birth and Death stochastic models.</h2>
+<p>Colonization and extinction rates can be considered <em>effective
+rates</em> in the sense that they are average approximations to the
+intrinsic individual-level processes driving species-specific dynamics.
+This function includes three simple stochastic population models
+simulated with Gillepie’s exact algorithm (Gillespie 1977). All three
+models assume individuals as discrete entities subject to a range of
+processes. Our aim is to show the correspondence between parameters
+driving individual deaths and births, and colonization-extinction rates
+at the population level. The population models included in function
+<code>ibd_models</code> are: the seminal model by Kendall (1948), a
+mainland-island model by Alonso &amp; McKane (2002) and a basic
+population model with density-dependent deaths by Haegeman &amp; Loreau
+(2010). The three models have three basic processes that differ in their
+parametrization: inmigration (arrival of new individuals from outside
+the population), individual births and individual deaths. In the
+following table, we specify the processes and the transitions (with
+probability rates in units of Time⁻¹) associated with each model.</p>
+<table style="width:100%;">
+<colgroup>
+<col width="17%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="center">Process</th>
+<th align="center">Transition</th>
+<th align="center">Kendall (1948)</th>
+<th align="center">Alonso &amp; McKane (2002)</th>
+<th align="center">Haegeman &amp; Loreau (2010)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">Inmigration</td>
+<td align="center"><span class="math inline">\(\emptyset \rightarrow
+A\)</span></td>
+<td align="center"><span class="math inline">\(\mu\)</span></td>
+<td align="center"><span class="math inline">\(\mu (K - n)\)</span></td>
+<td align="center"><span class="math inline">\(\mu\)</span></td>
+</tr>
+<tr class="even">
+<td align="center">Birth</td>
+<td align="center"><span class="math inline">\(A \rightarrow A +
+A\)</span></td>
+<td align="center"><span class="math inline">\(\beta n\)</span></td>
+<td align="center"><span class="math inline">\(\beta n (1 -
+\frac{n}{K})\)</span></td>
+<td align="center"><span class="math inline">\(\beta n\)</span></td>
+</tr>
+<tr class="odd">
+<td align="center">Death</td>
+<td align="center"><span class="math inline">\(A \rightarrow
+\emptyset\)</span></td>
+<td align="center"><span class="math inline">\(\delta n\)</span></td>
+<td align="center"><span class="math inline">\(\delta n\)</span></td>
+<td align="center"><span class="math inline">\(n (\delta + (\beta -
+\delta) \frac{n}{K})\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Please note that Kendall’s model may explode if the birth rate is
+higher than the death rate. Notice also that the death rate in the
+Haegeman &amp; Loreau model may become ill-defined, this is, negative
+for death rate values higher than the value for the birth rate, given
+that probability rates can never be negative.</p>
+</div>
+<div id="simulation-of-stochastic-population-dynamics" class="section level2">
+<h2>Simulation of stochastic population dynamics</h2>
+<p>The function <code>ibd_models</code> allows to simulate the
+stochastic population dynamics described in the previous section. The
+function requires that we specify arguments <code>n0</code> (initial
+population size), <code>beta</code> (birth rate), <code>delta</code>
+(death rate), <code>mu</code> (inmigration rate), and <code>K</code>
+(carrying capacity) when required. We also need to specify a vector of
+sampling times <code>time_v</code> and the model we plan to use via
+argument <code>type</code>. To illustrate its stochastic nature, the
+following code simulates the dynamics of Alonso and McKane (2002) model,
+with equal birth and death rates and low inmigration.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">101100111</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>dynamic <span class="ot">&lt;-</span> <span class="fu">ibd_models</span>(<span class="at">n0 =</span> <span class="dv">50</span>, <span class="at">beta =</span> <span class="fl">0.3</span>, <span class="at">delta =</span> <span class="fl">0.3</span>, <span class="at">mu =</span> <span class="fl">0.01</span>, <span class="at">K =</span> <span class="dv">300</span>, <span class="at">time_v =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">50</span>, <span class="at">type =</span> <span class="st">&quot;Alonso&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">plot</span>(dynamic, <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Mainland-island model&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="colonization-and-extinction-rates-derived-from-the-individual-based-stochastic-dynamics-of-the-population" class="section level2">
+<h2>Colonization and extinction rates derived from the individual-based,
+stochastic dynamics of the population</h2>
+<p>In the following section, we illustrate the use of colonization and
+extinction rates as effective parameters reflecting the underlying
+species dynamics. We used the Alonso &amp; McKane model implemented in
+function <code>ibd_models</code> to examine the effect of varying
+carrying capacity <span class="math inline">\(K\)</span> on our
+colonization and extinction rates for a given set of parameters, showing
+that changes in carrying capacity can drastically change the
+colonization and extinction rates obtained.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>ts <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">100</span> <span class="co">#Time-vector</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>ccc <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">10</span>) <span class="co">#Carrying capacities</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="cn">NULL</span> <span class="co">#Initializing output</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> ccc){</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>pops <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">nrow =</span> <span class="dv">100</span>, <span class="at">ncol =</span> <span class="dv">101</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>){</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>  sim <span class="ot">&lt;-</span> <span class="fu">ibd_models</span>(<span class="at">n0 =</span> <span class="dv">0</span>, <span class="at">beta =</span> <span class="fl">0.2</span>, <span class="at">delta =</span> <span class="fl">0.3</span>, <span class="at">mu =</span> <span class="fl">0.004</span>, <span class="at">K =</span> i, <span class="at">time_v =</span> ts, </span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>                    <span class="at">type =</span> <span class="st">&quot;Alonso&quot;</span>) <span class="co">#Simulations</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>  pops[j, ] <span class="ot">&lt;-</span> (sim[, <span class="dv">2</span>] <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">*</span> <span class="fl">1.0</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>}</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">rbind</span>(out, <span class="fu">c</span>(i, <span class="fu">regular_sampling_scheme</span>(pops, <span class="dv">1</span><span class="sc">:</span><span class="dv">101</span>)))</span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>}</span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#Plotting</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="fu">plot</span>(out[, <span class="dv">1</span>], out[, <span class="dv">2</span>], <span class="at">type =</span> <span class="st">&quot;b&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Carrying capacity&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Rate&quot;</span>, </span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">&quot;darkgreen&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Effect of changes in the underlying population dynamics </span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="st">     over colonization and extinction rates&quot;</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="fu">lines</span>(out[, <span class="dv">1</span>], out[, <span class="dv">5</span>], <span class="at">type =</span> <span class="st">&quot;b&quot;</span>, <span class="at">col =</span> <span class="st">&quot;magenta&quot;</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="fu">legend</span>(<span class="dv">10</span>, .<span class="dv">35</span>, <span class="at">legend=</span><span class="fu">c</span>(<span class="st">&quot;Colonization&quot;</span>, <span class="st">&quot;Extinction&quot;</span>),</span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a>       <span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;darkgreen&quot;</span>, <span class="st">&quot;magenta&quot;</span>), <span class="at">pch =</span> <span class="dv">21</span>, <span class="at">lty=</span><span class="dv">1</span>, <span class="at">pt.bg =</span> <span class="st">&quot;White&quot;</span>,  <span class="at">cex=</span><span class="fl">0.8</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="adding-detectability" class="section level2">
+<h2>Adding detectability</h2>
+<p>In order to generate more realistic simulations, we can add a
+detectability filter to the output of function <code>ibd_models</code>.
+For the sake of simplicity, we assume that the detectability of a
+species is a function of the number of individuals present in the
+population, as described by the following equation: <span class="math display">\[ d_n = 1 - (1 - d) ^ n \]</span> where <span class="math inline">\(d_n\)</span> is the probability of finding the
+species, <span class="math inline">\(d\)</span> is the detection
+probability of one individual, and <span class="math inline">\(n\)</span> is the number of individuals present in
+the population. This assumes that individuals are detected independently
+from each other with the same constant probability <span class="math inline">\(d\)</span>.<br />
+The next example follows the same procedure as in the previous section,
+with the added step of sampling population at some detectability level.
+It illustrates how changes in population-level parameters make an
+influence on colonization and extinction estimates.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>ts <span class="ot">&lt;-</span>  <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">49</span>, <span class="dv">7</span>) <span class="co">#Time-vector</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>ccc <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">10</span>) <span class="co">#Carrying capacities</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> ccc){</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>pops <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">nrow =</span> <span class="dv">100</span>, <span class="at">ncol =</span> <span class="dv">24</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>){</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>  sim <span class="ot">&lt;-</span> <span class="fu">ibd_models</span>(<span class="at">n0 =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>), <span class="dv">1</span>), <span class="at">beta =</span> <span class="fl">0.24</span>, <span class="at">delta =</span> <span class="fl">0.3</span>, <span class="at">mu =</span> <span class="fl">0.004</span>, <span class="at">K =</span> i, <span class="at">time_v =</span> ts, </span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>                    <span class="at">type =</span> <span class="st">&quot;Alonso&quot;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>  </span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>  <span class="co"># Applying the detectability filter and preparing the data for sss_cedp</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>  filter1 <span class="ot">&lt;-</span> (<span class="fu">runif</span>(<span class="dv">8</span>) <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.7</span>)<span class="sc">^</span>sim[, <span class="dv">2</span>]) <span class="sc">*</span> <span class="fl">1.0</span> </span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>  filter2 <span class="ot">&lt;-</span> (<span class="fu">runif</span>(<span class="dv">8</span>) <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.7</span>)<span class="sc">^</span>sim[, <span class="dv">2</span>]) <span class="sc">*</span> <span class="fl">1.0</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>  filter3 <span class="ot">&lt;-</span> (<span class="fu">runif</span>(<span class="dv">8</span>) <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.7</span>)<span class="sc">^</span>sim[, <span class="dv">2</span>]) <span class="sc">*</span> <span class="fl">1.0</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a>  filtered <span class="ot">&lt;-</span> <span class="fu">cbind</span>(filter1, filter2, filter3)</span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>  filtered2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">t</span>(filtered))</span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>  pops[j, ] <span class="ot">&lt;-</span> filtered2</span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>}</span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">rbind</span>(out, <span class="fu">c</span>(i, <span class="fu">unlist</span>(<span class="fu">sss_cedp</span>(pops, <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">49</span>, <span class="dv">7</span>), <span class="fu">rep</span>(<span class="dv">3</span>, <span class="dv">8</span>), <span class="at">Colonization =</span> <span class="fl">0.1</span>, <span class="at">Extinction =</span> <span class="fl">0.1</span>, <span class="at">Phi_Time_0 =</span> <span class="fl">0.5</span>, <span class="at">Detectability =</span> <span class="fl">0.7</span>))))</span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a>}</span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="fu">plot</span>(out[, <span class="dv">1</span>], out[, <span class="dv">2</span>], <span class="at">type =</span> <span class="st">&quot;b&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Carrying capacity&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Rate or probability&quot;</span>, </span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">&quot;darkgreen&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Effect of changes in the underlying population dynamics </span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="st">     over cedp parameters&quot;</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="fu">lines</span>(out[, <span class="dv">1</span>], out[, <span class="dv">3</span>], <span class="at">type =</span> <span class="st">&quot;b&quot;</span>, <span class="at">col =</span> <span class="st">&quot;magenta&quot;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="fu">lines</span>(out[, <span class="dv">1</span>], out[, <span class="dv">4</span>], <span class="at">type =</span> <span class="st">&quot;b&quot;</span>, <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="fu">lines</span>(out[, <span class="dv">1</span>], out[, <span class="dv">5</span>], <span class="at">type =</span> <span class="st">&quot;b&quot;</span>, <span class="at">col =</span> <span class="st">&quot;brown&quot;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="fu">legend</span>(<span class="dv">80</span>, .<span class="dv">8</span>, <span class="at">legend=</span><span class="fu">c</span>(<span class="st">&quot;Colonization&quot;</span>, <span class="st">&quot;Extinction&quot;</span>, <span class="st">&quot;Detectability&quot;</span>, <span class="st">&quot;P0&quot;</span>),</span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a>       <span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;darkgreen&quot;</span>, <span class="st">&quot;magenta&quot;</span>, <span class="st">&quot;blue&quot;</span>, <span class="st">&quot;brown&quot;</span>), <span class="at">pch =</span> <span class="dv">21</span>, <span class="at">lty=</span><span class="dv">1</span>, <span class="at">pt.bg =</span> <span class="st">&quot;White&quot;</span>,  <span class="at">cex=</span><span class="fl">0.8</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
